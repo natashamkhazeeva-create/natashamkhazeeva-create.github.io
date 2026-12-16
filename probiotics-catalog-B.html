@@ -68,13 +68,16 @@
 }
 </style><script id="ux-research-lock">
 (function () {
-  function block(e) {
-    if (e.target.closest && e.target.closest('.im21--product-card, a[data-ux-product-link], .im21-add-to-cart, .rr-cart-default')) {
-      e.preventDefault(); e.stopImmediatePropagation();
-    }
-  }
-  ['click','auxclick','dblclick','contextmenu','dragstart'].forEach(function (type) { window.addEventListener(type, block, true); });
-  window.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') block(e); }, true);
+ var LOCKED = '.im21--product-card, a[data-ux-product-link], .im21-add-to-cart, .rr-cart-default';
+ function block(e) {
+ if (e.target.closest && e.target.closest(LOCKED)) e.preventDefault();
+ }
+ ['click', 'auxclick', 'dblclick', 'contextmenu', 'dragstart'].forEach(function (type) {
+ window.addEventListener(type, block, true);
+ });
+ window.addEventListener('keydown', function (e) {
+ if (e.key === 'Enter' || e.key === ' ') block(e);
+ }, true);
 })();
 </script>
 </head>
@@ -1368,7 +1371,7 @@
 <a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-500632">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -1398,7 +1401,7 @@
  </span>
  
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-500632"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -1410,7 +1413,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-501545">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -1440,7 +1443,7 @@
  </span>
  
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-501545"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -1452,7 +1455,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-501466">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -1482,7 +1485,7 @@
  </span>
  
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-501466"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -1494,7 +1497,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-400237">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -1524,7 +1527,7 @@
  </span>
  
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-400237"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -1536,7 +1539,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-501737">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -1566,7 +1569,7 @@
  </span>
  
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-501737"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -1578,7 +1581,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-501822">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -1608,7 +1611,7 @@
  </span>
  
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-501822"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -1620,7 +1623,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-500634">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -1654,7 +1657,7 @@
  490₽
  </span>
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-500634"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -1666,7 +1669,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-500663">
  <div class=im21--product-card__main os-lazy-load>
  <div ng-if="product.hasStickerNew || product.hasStickerHit" class="im21--sticker-list im21--product-card__stickers-box">
  
@@ -1699,7 +1702,7 @@
  </span>
  
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-500663"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -1711,7 +1714,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-501795">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -1741,7 +1744,7 @@
  </span>
  
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-501795"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -1753,7 +1756,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-500633">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -1783,7 +1786,7 @@
  </span>
  
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-500633"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -1795,7 +1798,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-501404">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -1829,7 +1832,7 @@
  1750₽
  </span>
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-501404"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -1841,7 +1844,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-501101">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -1875,7 +1878,7 @@
  660₽
  </span>
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-501101"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -1887,7 +1890,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-501615">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -1917,7 +1920,7 @@
  </span>
  
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-501615"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -1929,7 +1932,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-501675">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -1959,7 +1962,7 @@
  </span>
  
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-501675"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -1971,7 +1974,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-501464">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -2001,7 +2004,7 @@
  </span>
  
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-501464"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -2013,7 +2016,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-501335">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -2043,7 +2046,7 @@
  </span>
  
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-501335"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -2055,7 +2058,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-500543">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -2085,7 +2088,7 @@
  </span>
  
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-500543"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -2097,7 +2100,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-501143">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -2127,7 +2130,7 @@
  </span>
  
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-501143"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -2139,7 +2142,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-500713">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -2169,7 +2172,7 @@
  </span>
  
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-500713"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -2181,7 +2184,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-501463">
  <div class=im21--product-card__main os-lazy-load>
  <div ng-if="product.hasStickerNew || product.hasStickerHit" class="im21--sticker-list im21--product-card__stickers-box">
  <div ng-if=product.hasStickerNew class="im21--sticker-list__item im21--sticker-list__item_is-new"></div>
@@ -2214,7 +2217,7 @@
  </span>
  
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-501463"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -2226,7 +2229,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-501544">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -2256,7 +2259,7 @@
  </span>
  
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-501544"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
@@ -2268,7 +2271,7 @@
  </a><a class="im21--product-card im21--catalog-body__item" ng-href="#" ng-repeat="product in catalog.list" ng-class="{
     'im21--product-card_not-available': product.hasLabelNotAvailable,
     'im21--product-card_added': product.countInCart
-   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true">
+   }" ec-breadcrumbs='["\u0412\u0438\u0442\u0430\u043c\u0438\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043a\u0438","\u041f\u0440\u043e\u0431\u0438\u043e\u0442\u0438\u043a\u0438 \u0438 \u0441\u043e\u0440\u0431\u0435\u043d\u0442\u044b"]' ec-list-id=CTLG ec-list-name="Пробиотики и сорбенты" ec-position=$index ec-product=product href="#" data-ux-product-link="true" data-testid="product-501462">
  <div class=im21--product-card__main os-lazy-load>
  
  
@@ -2298,7 +2301,7 @@
  </span>
  
  </div>
- <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
+ <im21-add-to-cart ng-if=product.canAddToCart product=product category-name=catalog.category.name bem-modifier=product-card class="im21-add-to-cart im21-add-to-cart_product-card" data-testid="add-to-cart-501462"><button ng-hide="$ctrl.product.countInCart > 0 || $ctrl.product.progress" ng-click=$ctrl.addNewProduct() class=im21-add-to-cart__btn type=button>
  В корзину
 </button>
 </im21-add-to-cart>
